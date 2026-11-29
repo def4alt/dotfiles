@@ -1,0 +1,12 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultModel": "deepseek-v4.1-flash",
+  "defaultProvider": "opencode-go",
+  "defaultThinkingLevel": "max",
+  "enabledModels": [
+    "opencode-go/deepseek-v4.1-flash"
+  ],
+  "hideThinkingBlock": true,
+  "packages": [],
+  "theme": "dark"
+}

@@ -261,6 +261,14 @@ Agent-facing files, for whoever maintains them:
   clone with the same links, since only the Mac deploys `[dotfiles]` via mise.
 - Skills live in `~/.agents/skills` and are symlinked into the same two skill
   directories. Install with `npx skills add <repo> --skill <name> -g`.
+- Pi's own config is shared from `home/pi`: `extensions/` deploys with
+  `symlink-each` (four files, one of them `websearch.ts`, which is where the
+  `web_search` tool comes from — Pi ships none), `settings.json` deploys as a
+  `merge = true` entry, and `mcp.json` as a templated merge. Merge keeps the
+  whole-file modes away from a file Pi rewrites at startup: this repository
+  owns the preference keys, Pi keeps `deviceId`, `shellPath`,
+  `lastChangelogVersion` and `extensionChangelogVersions`. Never link the file
+  whole, and never own a key Pi writes back.
 - Agent state grows without bound: `.claude/jobs`, `.codex/sessions`,
   `.pi/agent/sessions`, `~/src/scratch`. Prune by hand when it matters.
 

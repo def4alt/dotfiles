@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+{% if os() == "macos" %}
+    "browse-home": {
+      "command": "{{ env.HOME }}/.local/bin/browse",
+      "args": ["mcp"],
+      "env": {
+        "OPENCODE_BROWSER_PORT": "19989",
+        "XDG_DATA_HOME": "{{ env.HOME }}/.local/share/browse-home",
+        "XDG_STATE_HOME": "{{ env.HOME }}/.local/state/browse-home"
+      }
+    },
+{% endif %}
+    "browse": {
+      "command": "{{ env.HOME }}/.local/bin/browse",
+      "args": ["mcp"]{% if os() == "linux" %},
+      "env": {
+        "OPENCODE_BROWSER_PORT": "19989"
+      }{% endif %}
+
+    },
+    "mise": {
+      "command": "{{ env.HOME }}/.local/bin/mise",
+      "args": ["mcp"]
+    },
+    "vault": {
+      "url": "https://vault.def4alt.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${VAULT_MCP_TOKEN}"
+      }
+    }
+  }
+}
