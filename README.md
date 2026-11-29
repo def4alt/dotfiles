@@ -161,6 +161,33 @@ herdr pane read <pane_id> --source visible --lines 5
 herdr workspace close <workspace_id>
 ```
 
+### Rex
+
+`home/rex/init.lua` is Rex's per-account config, deployed to
+`~/.config/rex/init.lua` on both hosts. One file serves both: it asks `uname`
+for the platform instead of reading `OSTYPE`, because the server inherits no
+login shell environment and on zorya that variable is unset entirely. It binds
+`shift+cmd+l` on the Mac and `ctrl+shift+l` elsewhere.
+
+The `ladybird` action needs a Ladybird binary: the app bundle's `Hub` on the
+Mac, a `ladybird` on `PATH` on Linux. Where there is none it returns the reason
+instead of failing, so `rex do ladybird` is a safe no-op on zorya.
+
+Rex reads init.lua when the server starts. Apply an edit without dropping panes:
+
+```sh
+rex config reload
+rex config check      # bindings, actions, modes, resume rules it loaded
+```
+
+`home/rex/ladybird.lua` is not config but a script for `rex do`. It runs on the
+Mac, watches zorya's terminals for listening ports, forwards each one with `rex
+forward`, and opens it in a Ladybird pane:
+
+```sh
+rex -S zorya do ~/.config/rex/ladybird.lua
+```
+
 ## Hosts
 
 `zorya` (Ubuntu 26.04, tailnet host) shares this repo's portable dotfiles —
