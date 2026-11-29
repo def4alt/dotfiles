@@ -62,7 +62,6 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 "brew:gh" = { version = "latest", os = "macos" }
 "brew:git" = { version = "latest", os = "macos" }
 "brew:git-delta" = { version = "latest", os = "macos" }
-"brew:herdr" = { version = "latest", os = "macos" }
 "brew:jq" = { version = "latest", os = "macos" }
 "brew:lua-language-server" = { version = "latest", os = "macos" }
 "brew:mosh" = { version = "latest", os = "macos" }
@@ -308,7 +307,6 @@ value = false
 "~/.config/git/allowed_signers" = { source = "home/git/allowed_signers", mode = "symlink" }
 "~/.config/git/ignore" = { source = "home/gitignore", mode = "symlink" }
 "~/.config/ghostty/config" = { source = "home/ghostty.conf", mode = "symlink" }
-"~/.config/herdr/config.toml" = { source = "home/herdr/config.toml", mode = "symlink" }
 "~/.config/nvim" = { source = "home/nvim", mode = "symlink" }
 "~/.config/rex/ladybird.lua" = { source = "home/rex/ladybird.lua", mode = "symlink" }
 "~/.config/rex/init.lua" = { source = "home/rex/init.lua", mode = "symlink" }

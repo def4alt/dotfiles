@@ -67,7 +67,7 @@ knowing about.
 
 | Component | Replaced by | Why |
 | --- | --- | --- |
-| tmux | herdr | Terminal sessions survive the terminal; Herdr keeps the `ctrl+space` prefix |
+| tmux, herdr | rex | Terminal sessions survive the terminal; rex keeps panes per session and reaches them from any client |
 | AeroSpace | native macOS window management | Removed; keybindings no longer exist |
 | direnv | nothing | `.envrc`-based env loading was unused; `mise` covers tool/env per project |
 | nix flakes in `~/src` | `mise.toml` per project | `flake.nix`/`flake.lock` files were deleted with the nix removal |

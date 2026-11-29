@@ -26,7 +26,6 @@ See [docs/HISTORY.md](docs/HISTORY.md) for why the system looks like this.
 │   ├── ssh_config         # SSH hosts, ControlMaster, 1Password agent
 │   ├── bat.conf           # bat theme
 │   ├── ghostty.conf       # Terminal emulator
-│   ├── herdr/config.toml  # Agent multiplexer
 │   ├── ripgrep/ripgreprc  # Ripgrep flags (needs RIPGREP_CONFIG_PATH)
 │   └── nvim/              # Neovim configuration (kept writable)
 ├── tasks/bootstrap.sh     # mise's bootstrap task: post-install work
@@ -139,27 +138,11 @@ it, so the chain is recorded once, in `AGENTS.md`.
 
 ## Terminal
 
-Ghostty runs `bash -lic "herdr"`, so terminal sessions live in the Herdr server
-and outlive the terminal that started them; `prefix+q` detaches and running
-`herdr` again reattaches. `home/herdr/config.toml` keeps the `ctrl+space` prefix
-and pins `terminal.default_shell`/`terminal.shell_mode` so new panes are login
-shells of Homebrew's bash instead of whatever `$SHELL` holds.
-
-Herdr reads its configuration when the server starts. After editing
-`home/herdr/config.toml`, apply it without stopping panes:
-
-```sh
-herdr server reload-config
-```
-
-Verify a pane has the full toolchain, not just a bare `PATH`:
-
-```sh
-herdr workspace create --cwd "$HOME" --label probe --no-focus
-herdr pane run <pane_id> 'command -v mise nvim op'   # ids come from the JSON response
-herdr pane read <pane_id> --source visible --lines 5
-herdr workspace close <workspace_id>
-```
+Ghostty is the terminal emulator: `home/ghostty.conf` carries the theme, the
+font and the clipboard and keybind tweaks, and nothing starts a multiplexer for
+you. Terminals that must outlive the emulator, or move between machines, live in
+Rex instead, which is the only multiplexer left here; `tmux` and `herdr` were
+retired.
 
 ### Rex
 
