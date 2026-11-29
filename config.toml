@@ -97,8 +97,6 @@ version = "latest"
 version = "latest"
 [bootstrap.packages."brew-cask:calibre"]
 version = "latest"
-[bootstrap.packages."brew-cask:chatgpt"]
-version = "latest"
 [bootstrap.packages."brew-cask:claude-code@latest"]
 version = "latest"
 [bootstrap.packages."brew-cask:epic-games"]
@@ -320,7 +318,6 @@ value = false
 # browse profiles differ per host.
 "~/.pi/agent/mcp.json/servers" = { source = "home/pi/mcp.json.tera", merge = true, template = "tera" }
 "~/.pi/agent/settings.json/preferences" = { source = "home/pi/settings.json", merge = true }
-"~/.codex/AGENTS.md" = { source = "home/agents/AGENTS.md", mode = "symlink" }
 "~/.config/claude/CLAUDE.md" = { source = "home/agents/AGENTS.md", mode = "symlink", variants = [
   { os = "macos" },
 ] }

@@ -176,15 +176,14 @@ rex -S zorya do ~/.config/rex/ladybird.lua
 `zorya` (Ubuntu 26.04, tailnet host) shares this repo's portable dotfiles —
 `nvim`, `rex`, `inputrc`, `ripgreprc`, `bat`, and the agent rules file — but
 keeps its own shell startup files, git config and mise config, because they
-carry host-local state: the Claude Code OAuth token, the hermes PATH, and a
-different tool pin set. `[dotfiles]` entries that must not land on Linux carry
+carry host-local state: the Claude Code OAuth token, and a different tool pin
+set. `[dotfiles]` entries that must not land on Linux carry
 `variants = [{ os = "macos" }]`, and `[bootstrap.packages]` entries carry
 `os = "macos"`.
 
 Its services are host-local and unaffected by those files: `claude-remote`,
-`opencode2-web`, `oc-auth-proxy`, three `hermes-*` units, `tailscaled`,
-`ts-emulator-proxy`, and `tailscale serve` on 4096 (OpenCode web) and 8444
-(SilverBullet, in Docker). `hermes-webui` was removed; the host runs no web UI.
+`opencode2-web`, `oc-auth-proxy`, `tailscaled`, `ts-emulator-proxy`, and
+`tailscale serve` on 4096 (OpenCode web) and 8444 (SilverBullet, in Docker).
 
 ## Secrets
 
@@ -247,7 +246,7 @@ the pinned plugin revisions in `home/nvim/nvim-pack-lock.json`. Format Lua with
 
 ## Agents
 
-`mise mcp` is registered as an MCP server in pi, Claude Code and Codex, so an
+`mise mcp` is registered as an MCP server in pi and Claude Code, so an
 agent can read the active toolchain, environment and task list instead of
 guessing, and run declared tasks:
 
@@ -264,7 +263,7 @@ projects you have not reviewed; safe mode disables env reads and `run_task`.
 Agent-facing files, for whoever maintains them:
 
 - `home/agents/AGENTS.md` is the only working-rules file. It is symlinked to
-  `~/.config/opencode/AGENTS.md`, `~/.codex/AGENTS.md`, `~/.pi/agent/AGENTS.md`
+  `~/.config/opencode/AGENTS.md`, `~/.pi/agent/AGENTS.md`
   and Claude's rules file (`~/.config/claude/CLAUDE.md` on the Mac via
   `CLAUDE_CONFIG_DIR`, `~/.claude/CLAUDE.md` on zorya), which each client loads
   on its own; nothing else restates it. `zorya` keeps a plain `~/dotfiles`
@@ -279,8 +278,8 @@ Agent-facing files, for whoever maintains them:
   owns the preference keys, Pi keeps `deviceId`, `shellPath`,
   `lastChangelogVersion` and `extensionChangelogVersions`. Never link the file
   whole, and never own a key Pi writes back.
-- Agent state grows without bound: `.claude/jobs`, `.codex/sessions`,
-  `.pi/agent/sessions`, `~/src/scratch`. Prune by hand when it matters.
+- Agent state grows without bound: `.claude/jobs`, `.pi/agent/sessions`,
+  `~/src/scratch`. Prune by hand when it matters.
 
 See [docs/HISTORY.md](docs/HISTORY.md) for the nix-darwin migration notes and
 the list of retired components (tmux, AeroSpace, direnv).
