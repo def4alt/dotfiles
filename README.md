@@ -174,7 +174,7 @@ rex -S zorya do ~/.config/rex/ladybird.lua
 ## Hosts
 
 `zorya` (Ubuntu 26.04, tailnet host) shares this repo's portable dotfiles —
-`nvim`, `herdr`, `inputrc`, `ripgreprc`, `bat`, and the agent rules file — but
+`nvim`, `rex`, `inputrc`, `ripgreprc`, `bat`, and the agent rules file — but
 keeps its own shell startup files, git config and mise config, because they
 carry host-local state: the Claude Code OAuth token, the hermes PATH, and a
 different tool pin set. `[dotfiles]` entries that must not land on Linux carry
