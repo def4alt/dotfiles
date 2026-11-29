@@ -60,7 +60,7 @@ knowing about.
 
 - **Formulae are not version-pinned.** Homebrew has no lockfile equivalent, so
   `[bootstrap.packages]` tracks the current stable version of each formula the
-  way a `Brewfile` does. Only `ruby` and `gcloud` are pinned, via `[tools]` and
+  way a `Brewfile` does. Only `ruby` is pinned, via `[tools]` and
   `mise.lock`.
 
 ## Retired components

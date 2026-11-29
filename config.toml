@@ -35,11 +35,6 @@ VISUAL = "nvim"
 # writable.
 [tools]
 ruby = "3"
-# The gcloud shim needs a version request or `gcloud`, `gsutil`, `bq` and
-# `docker-credential-gcloud` cannot resolve one. Track the newest instead of a
-# fixed build so an upgrade is just `mise install`.
-gcloud = "latest"
-
 # mise resolves third-party taps through the GitHub API. Without a token that
 # is a small unauthenticated budget, and exhausting it fails any command that
 # inspects packages. Ask the gh CLI for its token rather than reading its
