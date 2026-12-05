@@ -23,6 +23,12 @@ Host github.com halle lxhalle.in.tum.de halle.cit.tum.de gitlab.lrz.de gitlab.db
   UseKeychain yes
   AddKeysToAgent yes
 
+# Our own machines: pin the P-384 host key. Tailscale SSH also offers an Ed25519
+# one that cannot be switched off.
+Host zorya zorya.tail6f3b0.ts.net 100.75.144.2 perun 100.119.240.70 192.168.88.189
+  HostKeyAlgorithms ecdsa-sha2-nistp384
+  UpdateHostKeys no
+
 # Tailscale SSH: authenticated by tailnet identity, no key. The break-glass
 # key for zorya's own sshd stays in Deadbolt only.
 Host zorya
