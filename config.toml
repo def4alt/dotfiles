@@ -190,6 +190,13 @@ press_and_hold = false
 [bootstrap.macos.trackpad]
 tap_to_click = true
 
+[bootstrap.macos.launchd.agents.ssh-load-keychain]
+# The agent starts empty after a reboot, and commit signing cannot read the
+# Keychain on its own.
+program = "/usr/bin/ssh-add"
+args = ["--apple-load-keychain"]
+run_at_load = true
+
 # Caps Lock as Left Control. `hidutil` remappings do not survive a reboot (or
 # the last keyboard disconnecting), so a LaunchAgent reapplies the mapping at
 # every login. Same mechanism as nix-darwin's

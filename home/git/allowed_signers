@@ -3,3 +3,5 @@
 # `git verify-commit` and `git log --show-signature` can check signatures.
 # Format: <principal> <ssh-key>
 andrii.olkhovych@tum.de ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF5WXSF7FL2yTpqQjsZlSkIkvs7KqYxovtj3qWP72ayH
+andrii.olkhovych@tum.de ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBL3pjeUrajHCXVgDFPtBJHSh3a9AejfN93R1fpRoLeXqXrDhRULHD9U44fAvJ9UfrMmu9QBHHwkrU4SI9VBkZglHho0DBK2RWMCEpE2jFJQ3cCV5s7cF5Qf4w50Sjmp3Sg==
+andrii.olkhovych@tum.de ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBD4UPWATOqnaGaplhHBfyHH8kTXPhtNFxXvAFPjL1u4dTnLGVtHB08Up4/xtupJJk8w51H0OBGh92eDii4J9WGGAimC/MvNC/4sHeU3ZgvJQJ3NdDjDG77QTLyNcuBgXCw==

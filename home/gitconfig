@@ -3,7 +3,7 @@
 [user]
 	email = "andrii.olkhovych@tum.de"
 	name = "Andrii Olkhovych"
-	signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF5WXSF7FL2yTpqQjsZlSkIkvs7KqYxovtj3qWP72ayH"
+	signingKey = "~/.ssh/id_p384_mac_sign"
 
 [commit]
 	gpgSign = true
@@ -15,7 +15,6 @@
 	format = "ssh"
 
 [gpg "ssh"]
-	program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
 	# Without this, git cannot verify SSH signatures at all: it reports every
 	# commit as unverifiable instead of checking it against a known principal.
 	allowedSignersFile = "~/.config/git/allowed_signers"

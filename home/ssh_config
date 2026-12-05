@@ -7,6 +7,17 @@ Host halle
   Hostname lxhalle.in.tum.de
   User olkh
 
+Host github.com
+  IdentityFile ~/.ssh/id_p384_mac_github
+  IdentityAgent SSH_AUTH_SOCK
+  IdentitiesOnly yes
+  # Passphrase from the login Keychain (Apple's ssh only).
+  IgnoreUnknown UseKeychain
+  UseKeychain yes
+  AddKeysToAgent yes
+
+# Tailscale SSH: authenticated by tailnet identity, no key. The break-glass
+# key for zorya's own sshd stays in Deadbolt only.
 Host zorya
   HostName 100.75.144.2
   User def4alt
