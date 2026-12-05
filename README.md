@@ -23,7 +23,7 @@ See [docs/HISTORY.md](docs/HISTORY.md) for why the system looks like this.
 │   ├── git/               # allowed_signers for SSH signature verification
 │   ├── npmrc              # Global prefix and allow-scripts
 │   ├── agents/AGENTS.md   # Working rules, linked into every harness
-│   ├── ssh_config         # SSH hosts, ControlMaster, 1Password agent
+│   ├── ssh_config         # SSH hosts and keys, ControlMaster
 │   ├── bat.conf           # bat theme
 │   ├── ghostty.conf       # Terminal emulator
 │   ├── ripgrep/ripgreprc  # Ripgrep flags (needs RIPGREP_CONFIG_PATH)

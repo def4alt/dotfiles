@@ -7,8 +7,15 @@ Host halle
   Hostname lxhalle.in.tum.de
   User olkh
 
+# TUM: Rechnerhalle, LRZ and database-chair GitLab, Artemis share one key.
+Host halle lxhalle.in.tum.de halle.cit.tum.de gitlab.lrz.de gitlab.db.in.tum.de artemis.tum.de
+  IdentityFile ~/.ssh/id_p384_mac_tum
+
 Host github.com
   IdentityFile ~/.ssh/id_p384_mac_github
+
+# The keys above: P-384 files, loaded into the macOS agent.
+Host github.com halle lxhalle.in.tum.de halle.cit.tum.de gitlab.lrz.de gitlab.db.in.tum.de artemis.tum.de
   IdentityAgent SSH_AUTH_SOCK
   IdentitiesOnly yes
   # Passphrase from the login Keychain (Apple's ssh only).
@@ -23,7 +30,6 @@ Host zorya
   User def4alt
 
 Host *
-  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
   # One connection per host instead of a handshake per command: agent-driven
   # git-over-ssh runs dozens of short-lived ssh calls. %C is the short hashed
   # path OpenSSH derives, so the socket path stays under the 104-byte limit.
