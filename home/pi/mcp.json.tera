@@ -23,6 +23,10 @@
       "command": "{{ env.HOME }}/.local/bin/mise",
       "args": ["mcp"]
     },
+    "atuin": {
+      "command": "{{ env.HOME }}/.local/share/mise/shims/atuin",
+      "args": ["mcp"]
+    },
     "vault": {
       "url": "https://vault.def4alt.com/mcp",
       "headers": {

@@ -69,32 +69,15 @@ if command -v zoxide >/dev/null; then
   eval "$(zoxide init bash --cmd cd)"
 fi
 
-# Read API keys from 1Password on demand. Only the opaque references live in the
-# environment; the values are resolved per invocation and never exported to
-# unrelated processes. Requires an authenticated `op` session.
-op_read() {
-  if ! command -v op >/dev/null; then
-    printf 'warning: 1Password CLI not found; API keys unavailable\n' >&2
-    return 1
-  fi
-  op read "$1" 2>/dev/null
-}
+if command -v atuin >/dev/null; then
+  eval "$(atuin init bash)"
+fi
 
-opencode() {
-  local key
-  key="$(op_read "$OP_OPENCODE_API_KEY")"
-  if [[ -n $key ]]; then
-    OPENCODE_API_KEY="$key" command opencode "$@"
-  else
-    command opencode "$@"
-  fi
-}
-
-pi() (
-  key="$(op_read "$OP_OPENCODE_API_KEY")"
-  if [[ -n $key ]]; then
-    export OPENCODE_API_KEY="$key"
-  fi
-
-  command pi "$@"
-)
+# Secret values for MCP servers, kept in one 600 file rather than inline in each
+# client's config: pi interpolates ${VAR} and opencode {env:VAR}.
+if [[ -r $HOME/.config/vault-mcp/env ]]; then
+  set -a
+  # shellcheck source=/dev/null
+  . "$HOME/.config/vault-mcp/env"
+  set +a
+fi

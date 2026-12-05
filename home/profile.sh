@@ -22,3 +22,12 @@ fi
 if [[ -d $HOME/.config/claude ]]; then
   export CLAUDE_CONFIG_DIR="$HOME/.config/claude"
 fi
+
+# Secret values for MCP servers, kept in one 600 file rather than inline in each
+# client's config: pi interpolates ${VAR} and opencode {env:VAR}.
+if [[ -r $HOME/.config/vault-mcp/env ]]; then
+  set -a
+  # shellcheck source=/dev/null
+  . "$HOME/.config/vault-mcp/env"
+  set +a
+fi

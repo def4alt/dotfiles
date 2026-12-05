@@ -15,13 +15,6 @@
 EDITOR = "nvim"
 LANG = "en_US.UTF-8"
 LC_COLLATE = "C"
-# 1Password reference, not the secret value. home/bashrc resolves it through
-# `op read` so the token is never exported to unrelated processes.
-#
-# The OpenCode item in the Private vault is an API Credential, so the value is in
-# its `credential` field. `op read` needs vault, item and field, so the two-field
-# form `op://Private/OpenCode` is not valid.
-OP_OPENCODE_API_KEY = "op://Private/OpenCode/credential"
 # ripgrep reads no configuration file at all unless RIPGREP_CONFIG_PATH is set,
 # and agents spawn commands with `bash -c`, which sources no startup file. Set
 # it here so `mise activate`, `mise exec` and `mise run` all carry it; the shell
@@ -34,7 +27,14 @@ VISUAL = "nvim"
 # Ruby 3+ runtime on PATH, which Homebrew cannot provide until its prefix is
 # writable.
 [tools]
+atuin = "18.26.0"
+# Required by nvim-treesitter to compile updated parsers.
+"aqua:tree-sitter/tree-sitter" = "latest"
 ruby = "3"
+# Python editor services must also resolve when Neovim starts outside a project.
+"npm:pyright" = "latest"
+ruff = "latest"
+
 # mise resolves third-party taps through the GitHub API. Without a token that
 # is a small unauthenticated budget, and exhausting it fails any command that
 # inspects packages. Ask the gh CLI for its token rather than reading its
@@ -45,8 +45,7 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 
 # Third-party taps. Required by the qualified cask names below.
 [bootstrap.brew.taps]
-"1password/tap" = "https://github.com/1password/homebrew-tap.git"
-"abue-ammar/tinycast/tap" = "https://github.com/abue-ammar/tinycast.git"
+"anomalyco/tap" = "https://github.com/anomalyco/homebrew-tap.git"
 
 # Host packages. mise pours Homebrew formulae into /opt/homebrew directly and
 # reads the existing Cellar, so formulae already installed by Homebrew count as
@@ -87,17 +86,28 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 
 [bootstrap.packages."brew-cask:1password"]
 version = "latest"
-[bootstrap.packages."brew-cask:1password/tap/1password-cli"]
+[bootstrap.packages."brew-cask:1password-cli"]
 version = "latest"
-[bootstrap.packages."brew-cask:abue-ammar/tinycast/tinycast"]
+[bootstrap.packages."brew-cask:tinycast"]
 version = "latest"
+# Self-updating; adopt keeps the copy installed before mise managed it.
+[bootstrap.packages."brew-cask:antigravity"]
+version = "latest"
+adopt = true
+[bootstrap.packages."brew-cask:rex-app"]
+version = "latest"
+adopt = true
 [bootstrap.packages."brew-cask:anki"]
 version = "latest"
 [bootstrap.packages."brew-cask:battle-net"]
 version = "latest"
-[bootstrap.packages."brew-cask:calibre"]
+[bootstrap.packages."brew:pandoc"]
+version = "latest"
+[bootstrap.packages."brew-cask:chatgpt"]
 version = "latest"
 [bootstrap.packages."brew-cask:claude-code@latest"]
+version = "latest"
+[bootstrap.packages."brew-cask:cuadriver"]
 version = "latest"
 [bootstrap.packages."brew-cask:epic-games"]
 version = "latest"
@@ -105,7 +115,11 @@ version = "latest"
 version = "latest"
 [bootstrap.packages."brew-cask:ghostty"]
 version = "latest"
+[bootstrap.packages."brew-cask:grok-bot"]
+version = "latest"
 [bootstrap.packages."brew-cask:helium-browser"]
+version = "latest"
+[bootstrap.packages."brew-cask:anomalyco/tap/hex"]
 version = "latest"
 [bootstrap.packages."brew-cask:iina"]
 version = "latest"
@@ -114,6 +128,8 @@ version = "latest"
 [bootstrap.packages."brew-cask:jellyfin-media-player"]
 version = "latest"
 [bootstrap.packages."brew-cask:minecraft"]
+version = "latest"
+[bootstrap.packages."brew-cask:mullvad-vpn"]
 version = "latest"
 [bootstrap.packages."brew-cask:netnewswire"]
 version = "latest"
@@ -209,6 +225,13 @@ args = [
   '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x7000000E0}]}',
 ]
 run_at_load = true
+
+[bootstrap.macos.launchd.agents.atuin-daemon]
+program = "{{env.HOME}}/.local/share/mise/shims/atuin"
+args = ["daemon"]
+run_at_load = true
+keep_alive = true
+process_type = "Background"
 
 [bootstrap.macos.defaults.NSGlobalDomain]
 AppleFontSmoothing = 2
@@ -315,6 +338,7 @@ value = false
 "~/.config/nvim" = { source = "home/nvim", mode = "symlink" }
 "~/.config/rex/ladybird.lua" = { source = "home/rex/ladybird.lua", mode = "symlink" }
 "~/.config/rex/init.lua" = { source = "home/rex/init.lua", mode = "symlink" }
+"~/.atuin/config.toml" = { source = "home/atuin/config.toml", mode = "symlink" }
 "~/.config/opencode/AGENTS.md" = { source = "home/agents/AGENTS.md", mode = "symlink" }
 "~/.pi/agent/AGENTS.md" = { source = "home/agents/AGENTS.md", mode = "symlink" }
 "~/.pi/agent/extensions" = { source = "home/pi/extensions", mode = "symlink-each" }
@@ -325,6 +349,7 @@ value = false
 # browse profiles differ per host.
 "~/.pi/agent/mcp.json/servers" = { source = "home/pi/mcp.json.tera", merge = true, template = "tera" }
 "~/.pi/agent/settings.json/preferences" = { source = "home/pi/settings.json", merge = true }
+"~/.codex/AGENTS.md" = { source = "home/agents/AGENTS.md", mode = "symlink" }
 "~/.config/claude/CLAUDE.md" = { source = "home/agents/AGENTS.md", mode = "symlink", variants = [
   { os = "macos" },
 ] }

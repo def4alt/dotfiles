@@ -1,0 +1,12 @@
+auto_sync = true
+update_check = false
+sync_address = "https://zorya.tail6f3b0.ts.net:8446"
+sync_frequency = "5m"
+search_mode = "daemon-fuzzy"
+
+[threads]
+enabled = true
+
+[daemon]
+enabled = true
+autostart = true

@@ -14,6 +14,32 @@ export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 log() { printf 'bootstrap: %s %s\n' "$1" "$2"; }
 warn() { printf 'bootstrap: warning: %s\n' "$1" >&2; }
 
+# --- Antigravity CLI --------------------------------------------------------
+# agy ships only through Google's installer and updates itself afterwards, so
+# install it once. The installer ends with `agy install`, which appends PATH
+# lines to ~/.bashrc and ~/.profile: here those are links into this repository,
+# and home/profile.sh already puts ~/.local/bin on PATH, so that step runs with
+# --skip-path --skip-aliases.
+
+install_agy() {
+  [[ -x $HOME/.local/bin/agy ]] && return 0
+  local script call
+  script=$(curl -fsSL https://antigravity.google/cli/install.sh) || return 1
+  # shellcheck disable=SC2016 # the installer's own text, not ours to expand
+  call='"$BINARY_PATH" install'
+  if [[ $script != *"$call"* ]]; then
+    warn "agy: the installer changed shape; not running it"
+    return 1
+  fi
+  bash -c "${script//"$call"/"$call --skip-path --skip-aliases"}" agy-install
+}
+
+if install_agy; then
+  log "agy" "$("$HOME/.local/bin/agy" --version 2>/dev/null)"
+else
+  warn "could not install the Antigravity CLI"
+fi
+
 # --- Default handlers ------------------------------------------------------
 # mise manages packages, defaults and dotfiles, but not LaunchServices handler
 # bindings, so those need duti.

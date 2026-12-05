@@ -181,41 +181,21 @@ set. `[dotfiles]` entries that must not land on Linux carry
 `variants = [{ os = "macos" }]`, and `[bootstrap.packages]` entries carry
 `os = "macos"`.
 
-Its services are host-local and unaffected by those files: `claude-remote`,
-`opencode2-web`, `oc-auth-proxy`, `tailscaled`, `ts-emulator-proxy`, and
-`tailscale serve` on 4096 (OpenCode web) and 8444 (SilverBullet, in Docker).
+Its services are host-local and unaffected by those files: `opencode2-web`,
+`oc-auth-proxy`, `tailscaled`, `ts-emulator-proxy`, and `tailscale serve` on 4096 (OpenCode web) and 8444 (SilverBullet, in Docker).
+The Rex package, its apt pin, `rex.socket` and the `zorya-rex` tailnet drop-in
+are declared in the homelab repo (`hosts/zorya/mise.toml`); only `init.lua`
+comes from here. On the Mac, Rex.app updates itself; its `rex-app` cask is
+declared with `adopt`.
 
 ## Secrets
 
-Secrets are not stored in this repository. They live in 1Password and are read on
-demand through the `op` CLI, installed by mise from `1password/tap`.
-
-```sh
-op signin                 # interactive sign-in per session
-eval "$(op signin)"       # or: authenticate the current shell
-op plugin init            # enable the 1Password desktop app integration
-```
-
-`config.toml` declares only the opaque reference, never the value:
-
-```toml
-[env]
-OP_OPENCODE_API_KEY = "op://Private/OpenCode/credential"
-```
-
-`op read` requires **vault, item and field**, so the shorter
-`op://Private/OpenCode` is rejected as "too few '/'".
-
-`home/bashrc.sh` wraps `opencode` and `pi` so each invocation resolves the key
-and passes it to that one process only. Nothing sensitive is written to disk or
-exported into the environment of unrelated processes, and both wrappers degrade
-to running without the key when `op` is unavailable.
-
-To check a reference resolves, without printing the secret:
-
-```sh
-op read "op://Private/OpenCode/credential" | wc -c
-```
+Secrets are not stored in this repository. Agent API keys live in each tool's own
+credential file (mode 600, outside the repo): run `opencode auth login` and pi's
+`/login` once per machine. SSH and commit signing use passphrase-protected P-384
+keys, one for GitHub, one for signing and one for the TUM hosts, with the
+passphrase in the login Keychain (`home/ssh_config`, `home/gitconfig`). Starting
+`opencode` or `pi` never prompts.
 
 GitHub access is handled separately by the `gh` CLI, so mise can reuse its token
 without a second credential to manage:

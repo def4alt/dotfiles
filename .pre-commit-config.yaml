@@ -1,3 +1,5 @@
+# mise owns locks/ and pins each file by digest: no hook may rewrite it.
+exclude: ^locks/
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.0
